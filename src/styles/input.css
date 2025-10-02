@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant hocus (&:hover, &:focus);
+
+@theme {
+    --color-white: hsl(0, 100%, 100%);
+    --color-purple-100: hsl(275, 100%, 97%);
+    --color-purple-600: hsl(292, 16%, 49%);
+    --color-purple-950: hsl(292, 42%, 14%);
+
+}
+
+
+
+@layer base {
+    body {
+        font-family: "Work Sans", sans-serif;
+        @apply antialiased text-balance;  /*Для правильногово рендера*/
+    }
+
+
+
+}
+
+@layer components {
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details > summary::marker { /* For Firefox */
+      display: none;
+    }
+
+    details summary {
+        @apply flex justify-between items-center cursor-pointer font-bold; 
+    }
+
+    details summary::after {
+        content: '';
+        @apply w-6 h-6 shrink-0 bg-center bg-no-repeat; 
+        background-image: url(../../assets/images/icon-plus.svg);
+    }
+
+    details[open] summary::after {
+        background-image: url(../../assets/images/icon-minus.svg);
+    }
+
+    details p {
+        max-height: 0;
+        @apply overflow-hidden 
+               transition-[max-height]
+               duration-600 
+               ease-in-out;
+    }
+
+    details[open] p {
+        max-height: 9999px; 
+    }
+}
